@@ -10,10 +10,16 @@ const SHARE_TITLE = `${RESTAURANT_INFO.name} | Cuisine Marocaine Fait Maison · 
 const SHARE_DESCRIPTION =
   "Cuisine marocaine 100% fait maison avec la touche de grand-mère : tajines mijotés en terre cuite, couscous royal, salades beldi, pastilla Johara et boissons pressées minute."
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://cuisinemima.ma")
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://cuisinemima.ma"
-  ),
+  metadataBase: new URL(SITE_URL),
   title: SHARE_TITLE,
   description: SHARE_DESCRIPTION,
   icons: {
