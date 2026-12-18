@@ -37,7 +37,9 @@ export function StickyBottomBar() {
               {RESTAURANT_INFO.name}
             </p>
             <p className="text-xs text-gray-500 truncate">
-              {RESTAURANT_INFO.phoneFormatted}
+              <span dir="ltr" className="inline-block">
+                {RESTAURANT_INFO.phoneFormatted}
+              </span>
             </p>
           </div>
         </div>

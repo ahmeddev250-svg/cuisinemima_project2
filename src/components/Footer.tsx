@@ -1,6 +1,6 @@
 "use client"
 
-import { Clock, Instagram, MapPin } from "lucide-react"
+import { Clock, Instagram, MapPin, Phone } from "lucide-react"
 import { OPENING_HOURS, RESTAURANT_INFO } from "@/data/menu"
 import { UI_TEXT } from "@/data/translations"
 import { useLanguage } from "@/context/LanguageContext"
@@ -159,13 +159,36 @@ export function Footer({ isOpen, todayDayIndex }: FooterProps) {
           <ul className="space-y-3.5 text-sm">
             <li>
               <a
+                href={`tel:${RESTAURANT_INFO.telRaw}`}
+                className="inline-flex items-center gap-2.5 text-gray-200 hover:text-white transition-colors"
+              >
+                <Phone className="w-4 h-4 text-gray-400 shrink-0" />
+                <span>
+                  {lang === "ar"
+                    ? "الهاتف : "
+                    : lang === "en"
+                      ? "Tel: "
+                      : "Tél. : "}
+                  <span dir="ltr" className="inline-block">
+                    {RESTAURANT_INFO.telFormatted}
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
                 href={RESTAURANT_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 text-gray-200 hover:text-white transition-colors"
               >
                 <WhatsAppOutlineIcon className="w-4 h-4 text-gray-400 shrink-0" />
-                <span>{RESTAURANT_INFO.phoneFormatted}</span>
+                <span>
+                  {lang === "ar" ? "واتساب : " : "WhatsApp : "}
+                  <span dir="ltr" className="inline-block">
+                    {RESTAURANT_INFO.phoneFormatted}
+                  </span>
+                </span>
               </a>
             </li>
             <li>
