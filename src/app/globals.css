@@ -65,3 +65,205 @@ body {
     animation: none;
   }
 }
+
+@keyframes cart-bump {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.22) rotate(-6deg);
+  }
+  60% {
+    transform: scale(0.92) rotate(4deg);
+  }
+  85% {
+    transform: scale(1.06) rotate(0deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cart-ripple {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.animate-cart-bump {
+  animation: cart-bump 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-cart-ripple {
+  animation: cart-ripple 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Lottie-inspired Add-to-Cart Button Choreography (1.85s) */
+@keyframes atc-label {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  18% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  84% {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes atc-cart-drive {
+  0% {
+    left: var(--cart-rest-left, 18%);
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  26% {
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  44% {
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  49% {
+    left: 50%;
+    transform: translate(-50%, calc(-50% + 2.5px)) scale(0.95);
+    opacity: 1;
+  }
+  55% {
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.03);
+    opacity: 1;
+  }
+  74% {
+    left: 118%;
+    transform: translate(-50%, -50%) skewX(-8deg) scale(1);
+    opacity: 1;
+  }
+  76% {
+    left: 118%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+  82% {
+    left: -14%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+  84% {
+    left: -14%;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+  100% {
+    left: var(--cart-rest-left, 18%);
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes atc-basket-fill {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  48%,
+  76% {
+    opacity: 1;
+  }
+  78%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes atc-item-drop {
+  0%,
+  16% {
+    opacity: 0;
+    transform: translate(-50%, -26px) scale(0.75);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, -22px) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(-50%, -18px) scale(1);
+  }
+  46% {
+    opacity: 1;
+    transform: translate(-50%, -2px) scale(0.82);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 2px) scale(0.45);
+  }
+}
+
+.atc-anim-label {
+  animation: atc-label 1850ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.atc-anim-cart {
+  animation: atc-cart-drive 1850ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.atc-anim-fill {
+  animation: atc-basket-fill 1850ms linear forwards;
+}
+
+.atc-anim-box {
+  animation: atc-item-drop 1850ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atc-anim-label,
+  .atc-anim-cart,
+  .atc-anim-fill,
+  .atc-anim-box {
+    animation: none;
+  }
+}
+
+/* Custom Amber Delivery Map Pin */
+.cuisinemima-map-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.cuisinemima-map-pin {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50% 50% 50% 0;
+  background: #F5A623;
+  border: 3px solid #111827;
+  transform: rotate(-45deg);
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.35);
+}
+
+.cuisinemima-map-pin::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+}

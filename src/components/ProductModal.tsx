@@ -1,11 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Check, Minus, Plus, X } from "lucide-react"
 import type { MenuItem, SelectedOption } from "@/types/menu"
 import { formatPrice } from "@/data/menu"
 import { UI_TEXT } from "@/data/translations"
 import { useLanguage } from "@/context/LanguageContext"
+import { AnimatedAddToCartButton } from "./AnimatedAddToCartButton"
 
 interface ProductModalProps {
   item: MenuItem | null
@@ -13,7 +14,8 @@ interface ProductModalProps {
   onConfirmAdd: (
     item: MenuItem,
     quantity: number,
-    selectedOptions: SelectedOption[]
+    selectedOptions: SelectedOption[],
+    sourceRect?: DOMRect | null
   ) => void
 }
 
@@ -26,11 +28,22 @@ export function ProductModal({
   const t = UI_TEXT[lang]
   const [quantity, setQuantity] = useState(1)
   const [selections, setSelections] = useState<Record<string, string>>({})
+  const [isAdding, setIsAdding] = useState(false)
+  const imgRef = useRef<HTMLImageElement | null>(null)
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     setQuantity(1)
     setSelections({})
+    setIsAdding(false)
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
   }, [item])
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+    }
+  }, [])
 
   useEffect(() => {
     if (!item) return
@@ -73,9 +86,14 @@ export function ProductModal({
   const totalPrice = unitPrice * quantity
 
   const handleSubmit = () => {
-    if (!allRequiredSelected) return
-    onConfirmAdd(item, quantity, selectedList)
-    onClose()
+    if (!allRequiredSelected || isAdding) return
+    setIsAdding(true)
+    const rect = imgRef.current?.getBoundingClientRect() ?? null
+    onConfirmAdd(item, quantity, selectedList, rect)
+    closeTimerRef.current = setTimeout(() => {
+      setIsAdding(false)
+      onClose()
+    }, 1350)
   }
 
   return (
@@ -93,6 +111,7 @@ export function ProductModal({
         {/* Top Photo */}
         <div className="relative w-full aspect-[16/10] shrink-0 bg-[#F7F8FA] overflow-hidden">
           <img
+            ref={imgRef}
             src={item.image}
             alt={item.name}
             className="w-full h-full object-cover"
@@ -248,19 +267,15 @@ export function ProductModal({
             </button>
           </div>
 
-          <button
-            type="button"
-            disabled={!allRequiredSelected}
-            onClick={handleSubmit}
-            className={`flex-1 h-11 rounded-xl text-sm font-semibold transition-colors ${
-              allRequiredSelected
-                ? "bg-[#111827] hover:bg-black text-white cursor-pointer"
-                : "bg-gray-200 text-gray-400 cursor-not-allowed"
-            }`}
-          >
-            {t.productModal.addPrefix} {quantity} {t.productModal.forWord}{" "}
-            {formatPrice(totalPrice)}
-          </button>
+          <div className="flex-1 min-w-0">
+            <AnimatedAddToCartButton
+              label={`${t.productModal.addPrefix} ${quantity} ${t.productModal.forWord} ${formatPrice(totalPrice)}`}
+              disabled={!allRequiredSelected}
+              onTrigger={handleSubmit}
+              className="h-11 rounded-xl text-sm font-semibold px-4"
+              restCartLeft="15%"
+            />
+          </div>
         </div>
       </div>
     </div>

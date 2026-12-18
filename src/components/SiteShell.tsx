@@ -10,6 +10,7 @@ import { StickyBottomBar } from "./StickyBottomBar"
 import { ProductModal } from "./ProductModal"
 import { CartModal } from "./CartModal"
 import { CheckoutModal } from "./CheckoutModal"
+import { FlyToCartLayer } from "./FlyToCartLayer"
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const { totalCount } = useCart()
@@ -19,8 +20,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     cartOpen,
     checkoutOpen,
     toastMessage,
+    flights,
+    cartPulseKey,
     closeProductModal,
     confirmModalAdd,
+    completeFlight,
     openCart,
     closeCart,
     openCheckout,
@@ -49,12 +53,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
       <FloatingControls
         cartCount={totalCount}
+        pulseKey={cartPulseKey}
         showScrollTop={showScrollTop}
         onOpenCart={openCart}
         onScrollTop={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       />
 
       <StickyBottomBar />
+
+      <FlyToCartLayer flights={flights} onFlightComplete={completeFlight} />
 
       {toastMessage && (
         <div

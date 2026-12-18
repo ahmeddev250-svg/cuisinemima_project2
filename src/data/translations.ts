@@ -120,7 +120,16 @@ export const UI_TEXT = {
       locateMe: "Me localiser",
       gpsSearching: "Recherche de votre position...",
       gpsDetected: "Position GPS détectée ✓ Elle sera envoyée sur WhatsApp.",
-      gpsUnavailable: "GPS indisponible. Saisissez votre adresse.",
+      gpsDenied:
+        "Autorisation refusée. Autorisez la localisation dans votre navigateur puis réessayez.",
+      gpsHttpsRequired:
+        "Le GPS nécessite HTTPS (il fonctionnera automatiquement sur Vercel).",
+      gpsUnavailable:
+        "GPS indisponible sur cet appareil. Cliquez sur la carte pour placer votre repère ou saisissez votre adresse.",
+      mapHint: "Cliquez sur la carte ou déplacez le repère",
+      pinSelected: "Position sélectionnée sur la carte ✓",
+      searchingAddress: "Recherche...",
+      noSearchResults: "Aucun lieu trouvé. Placez directement le repère sur la carte.",
       yourOrder: "VOTRE COMMANDE",
       commentLabel: "Commentaire (optionnel)",
       commentPlaceholder: "Allergies, instructions de livraison, couverts...",
@@ -280,7 +289,16 @@ export const UI_TEXT = {
       locateMe: "Locate me",
       gpsSearching: "Finding your location...",
       gpsDetected: "GPS location detected ✓ It will be sent on WhatsApp.",
-      gpsUnavailable: "GPS unavailable. Please enter your address.",
+      gpsDenied:
+        "Location permission denied. Please allow location in your browser and try again.",
+      gpsHttpsRequired:
+        "GPS requires HTTPS (it works automatically once deployed on Vercel).",
+      gpsUnavailable:
+        "GPS unavailable on this device. Click the map to place your pin or enter your address.",
+      mapHint: "Click the map or drag the pin",
+      pinSelected: "Location selected on map ✓",
+      searchingAddress: "Searching...",
+      noSearchResults: "No match found. Drop the pin directly on the map.",
       yourOrder: "YOUR ORDER",
       commentLabel: "Comment (optional)",
       commentPlaceholder: "Allergies, delivery notes, cutlery...",

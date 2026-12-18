@@ -1,10 +1,11 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import {
   ArrowLeft,
   Banknote,
   CheckCircle2,
+  Loader2,
   MapPin,
   Navigation,
   Search,
@@ -13,11 +14,48 @@ import { useCart } from "@/context/CartContext"
 import { useLanguage } from "@/context/LanguageContext"
 import { MARRAKECH_ZONES, RESTAURANT_INFO, formatPrice } from "@/data/menu"
 import { UI_TEXT } from "@/data/translations"
+import { InteractiveDeliveryMap } from "./InteractiveDeliveryMap"
 
 interface CheckoutModalProps {
   open: boolean
   onBack: () => void
   onClose: () => void
+}
+
+interface AddressOption {
+  label: string
+  fee: number
+  lat: number
+  lng: number
+}
+
+function isValidMoroccoCoord(lat: number, lng: number): boolean {
+  return (
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    lat >= 20 &&
+    lat <= 37 &&
+    lng >= -18 &&
+    lng <= 0
+  )
+}
+
+function estimateDeliveryFee(lat: number, lng: number): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180
+  const r = 6371
+  const dLat = toRad(lat - RESTAURANT_INFO.coordinates.lat)
+  const dLng = toRad(lng - RESTAURANT_INFO.coordinates.lng)
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(RESTAURANT_INFO.coordinates.lat)) *
+      Math.cos(toRad(lat)) *
+      Math.sin(dLng / 2) *
+      Math.sin(dLng / 2)
+  const km = r * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+  if (km <= 3.5) return 15
+  if (km <= 6.5) return 20
+  if (km <= 10) return 25
+  return 30
 }
 
 export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
@@ -30,13 +68,13 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
     "delivery"
   )
   const [addressQuery, setAddressQuery] = useState("")
-  const [selectedAddress, setSelectedAddress] = useState<{
-    label: string
-    fee: number
-    lat: number
-    lng: number
-  } | null>(null)
+  const [selectedAddress, setSelectedAddress] = useState<AddressOption | null>(
+    null
+  )
   const [showSuggestions, setShowSuggestions] = useState(false)
+  const [remoteResults, setRemoteResults] = useState<AddressOption[]>([])
+  const [searchingAddress, setSearchingAddress] = useState(false)
+  const [searchNotFound, setSearchNotFound] = useState(false)
   const [gpsStatus, setGpsStatus] = useState<string | null>(null)
   const [comment, setComment] = useState("")
   const [orderPlaced, setOrderPlaced] = useState<{
@@ -45,7 +83,6 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
     whatsappHref: string
     total: number
     deliveryLabel?: string
-    locationUrl?: string
   } | null>(null)
 
   useEffect(() => {
@@ -61,6 +98,20 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
     }
   }, [open, onClose])
 
+  const handleMapPick = useCallback(
+    (lat: number, lng: number) => {
+      if (!isValidMoroccoCoord(lat, lng)) return
+      const fee = estimateDeliveryFee(lat, lng)
+      const label = `Position carte (${lat.toFixed(5)}, ${lng.toFixed(5)})`
+      setAddressQuery(label)
+      setSelectedAddress({ label, fee, lat, lng })
+      setGpsStatus(t.checkout.pinSelected)
+      setShowSuggestions(false)
+      setSearchNotFound(false)
+    },
+    [t.checkout.pinSelected]
+  )
+
   if (!open) return null
 
   const filteredZones = addressQuery.trim()
@@ -68,6 +119,13 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
         z.label.toLowerCase().includes(addressQuery.toLowerCase())
       )
     : MARRAKECH_ZONES
+
+  const combinedSuggestions: AddressOption[] = [
+    ...remoteResults,
+    ...filteredZones.filter(
+      (z) => !remoteResults.some((r) => r.label === z.label)
+    ),
+  ]
 
   const hasTypedAddress = addressQuery.trim().length >= 4
   const deliveryFee =
@@ -87,33 +145,106 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
 
   const mapLat = selectedAddress?.lat ?? RESTAURANT_INFO.coordinates.lat
   const mapLng = selectedAddress?.lng ?? RESTAURANT_INFO.coordinates.lng
-  const mapDelta = 0.015
-  const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${
-    mapLng - mapDelta
-  }%2C${mapLat - mapDelta}%2C${mapLng + mapDelta}%2C${
-    mapLat + mapDelta
-  }&layer=mapnik&marker=${mapLat}%2C${mapLng}`
+
+  const handleSearchAddress = async () => {
+    const q = addressQuery.trim()
+    setShowSuggestions(true)
+    setSearchNotFound(false)
+
+    if (q.length < 2) {
+      setRemoteResults([])
+      return
+    }
+
+    setSearchingAddress(true)
+    try {
+      const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`)
+      if (!res.ok) {
+        setRemoteResults([])
+        setSearchNotFound(filteredZones.length === 0)
+        return
+      }
+      const data = (await res.json()) as {
+        results?: Array<{ label: string; lat: number; lng: number }>
+      }
+      const valid = (data.results ?? [])
+        .filter((r) => isValidMoroccoCoord(r.lat, r.lng))
+        .map((r) => ({
+          label: r.label,
+          lat: r.lat,
+          lng: r.lng,
+          fee: estimateDeliveryFee(r.lat, r.lng),
+        }))
+
+      setRemoteResults(valid)
+      if (valid.length === 0 && filteredZones.length === 0) {
+        setSearchNotFound(true)
+      } else if (valid.length === 1) {
+        setSelectedAddress(valid[0])
+        setAddressQuery(valid[0].label)
+        setShowSuggestions(false)
+        setGpsStatus(t.checkout.pinSelected)
+      }
+    } catch {
+      setRemoteResults([])
+    } finally {
+      setSearchingAddress(false)
+    }
+  }
 
   const handleGeolocate = () => {
     setGpsStatus(t.checkout.gpsSearching)
+    if (typeof window !== "undefined" && !window.isSecureContext) {
+      setGpsStatus(t.checkout.gpsHttpsRequired)
+      return
+    }
     if (typeof navigator === "undefined" || !navigator.geolocation) {
       setGpsStatus(t.checkout.gpsUnavailable)
       return
     }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const lat = pos.coords.latitude
-        const lng = pos.coords.longitude
-        const label = `Position GPS (${lat.toFixed(5)}, ${lng.toFixed(5)})`
-        setAddressQuery(label)
-        setSelectedAddress({ label, fee: 20, lat, lng })
-        setGpsStatus(t.checkout.gpsDetected)
-        setShowSuggestions(false)
-      },
-      () => {
+
+    const onSuccess = (pos: GeolocationPosition) => {
+      const lat = pos.coords.latitude
+      const lng = pos.coords.longitude
+      if (!isValidMoroccoCoord(lat, lng)) {
         setGpsStatus(t.checkout.gpsUnavailable)
+        return
+      }
+      const fee = estimateDeliveryFee(lat, lng)
+      const label = `Position GPS (${lat.toFixed(5)}, ${lng.toFixed(5)})`
+      setAddressQuery(label)
+      setSelectedAddress({ label, fee, lat, lng })
+      setGpsStatus(t.checkout.gpsDetected)
+      setShowSuggestions(false)
+      setSearchNotFound(false)
+    }
+
+    const onFinalError = (err: GeolocationPositionError) => {
+      if (err.code === err.PERMISSION_DENIED) {
+        setGpsStatus(t.checkout.gpsDenied)
+      } else {
+        setGpsStatus(t.checkout.gpsUnavailable)
+      }
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      onSuccess,
+      (err) => {
+        if (err.code === err.PERMISSION_DENIED) {
+          setGpsStatus(t.checkout.gpsDenied)
+          return
+        }
+        navigator.geolocation.getCurrentPosition(onSuccess, onFinalError, {
+          enableHighAccuracy: false,
+          timeout: 15000,
+          maximumAge: 300000,
+        })
       },
-      { timeout: 5000 }
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 30000,
+      }
     )
   }
 
@@ -136,10 +267,14 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
     const orderTime = `${datePart} à ${timePart}`
 
     const effectiveAddress = selectedAddress?.label ?? addressQuery.trim()
+    const hasSafeCoords =
+      selectedAddress &&
+      isValidMoroccoCoord(selectedAddress.lat, selectedAddress.lng)
+
     const locationUrl =
       deliveryMode === "delivery"
-        ? selectedAddress
-          ? `https://www.google.com/maps?q=${selectedAddress.lat},${selectedAddress.lng}`
+        ? hasSafeCoords
+          ? `https://www.google.com/maps?q=${selectedAddress.lat.toFixed(6)},${selectedAddress.lng.toFixed(6)}`
           : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
               `${effectiveAddress}, ${RESTAURANT_INFO.city}`
             )}`
@@ -209,7 +344,7 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
         <div className="bg-white px-5 py-4 flex items-center gap-3 border-b border-gray-100 shrink-0">
           <button
             type="button"
-            aria-label="Retour"
+            aria-label={t.checkout.back}
             onClick={orderPlaced ? onClose : onBack}
             className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-800 transition-colors cursor-pointer"
           >
@@ -219,7 +354,7 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
             id="checkout-modal-title"
             className="text-lg font-bold text-gray-900"
           >
-            Checkout
+            {t.checkout.title}
           </h2>
         </div>
 
@@ -381,7 +516,15 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
                             onChange={(e) => {
                               setAddressQuery(e.target.value)
                               setSelectedAddress(null)
+                              setRemoteResults([])
+                              setSearchNotFound(false)
                               setShowSuggestions(true)
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault()
+                                void handleSearchAddress()
+                              }
                             }}
                             placeholder={t.checkout.addressPlaceholder}
                             className="flex-1 rounded-xl bg-white border border-gray-200 px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-[#F5A623] focus:ring-2 focus:ring-[#F5A623]/20"
@@ -389,23 +532,29 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
                           <button
                             type="button"
                             aria-label="Search address"
-                            onClick={() => setShowSuggestions(true)}
-                            className="w-11 h-11 rounded-xl bg-[#F5A623]/30 hover:bg-[#F5A623] text-[#c77f0c] hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                            onClick={() => void handleSearchAddress()}
+                            disabled={searchingAddress}
+                            className="w-11 h-11 rounded-xl bg-[#F5A623]/30 hover:bg-[#F5A623] text-[#c77f0c] hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer disabled:opacity-60"
                           >
-                            <Search className="w-4 h-4" />
+                            {searchingAddress ? (
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                            ) : (
+                              <Search className="w-4 h-4" />
+                            )}
                           </button>
                         </div>
 
-                        {showSuggestions && filteredZones.length > 0 && (
+                        {showSuggestions && combinedSuggestions.length > 0 && (
                           <div className="mt-1.5 rounded-xl border border-gray-200 bg-white shadow-lg overflow-hidden max-h-44 overflow-y-auto">
-                            {filteredZones.map((zone) => (
+                            {combinedSuggestions.map((zone) => (
                               <button
-                                key={zone.label}
+                                key={`${zone.label}-${zone.lat}`}
                                 type="button"
                                 onClick={() => {
                                   setAddressQuery(zone.label)
                                   setSelectedAddress(zone)
                                   setShowSuggestions(false)
+                                  setSearchNotFound(false)
                                   setGpsStatus(null)
                                 }}
                                 className="w-full px-3.5 py-2.5 text-left text-sm hover:bg-[#F7F8FA] flex items-center justify-between gap-2 cursor-pointer"
@@ -421,6 +570,12 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
                             ))}
                           </div>
                         )}
+
+                        {searchNotFound && (
+                          <p className="text-xs text-gray-500 mt-1.5">
+                            {t.checkout.noSearchResults}
+                          </p>
+                        )}
                       </div>
 
                       <button
@@ -433,18 +588,24 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
                       </button>
 
                       {gpsStatus && (
-                        <p className="text-xs text-gray-500">{gpsStatus}</p>
+                        <p
+                          className={`text-xs ${
+                            gpsStatus.includes("✓")
+                              ? "text-green-600 font-medium"
+                              : "text-gray-500"
+                          }`}
+                        >
+                          {gpsStatus}
+                        </p>
                       )}
 
-                      {/* Interactive Marrakech Map */}
-                      <div className="rounded-xl overflow-hidden border border-gray-200 bg-gray-100 h-44 relative">
-                        <iframe
-                          title="Carte de livraison Marrakech"
-                          src={osmEmbedUrl}
-                          className="w-full h-full border-0"
-                          loading="lazy"
-                        />
-                      </div>
+                      {/* Interactive Click & Drag Leaflet Map */}
+                      <InteractiveDeliveryMap
+                        lat={mapLat}
+                        lng={mapLng}
+                        hintText={t.checkout.mapHint}
+                        onPickLocation={handleMapPick}
+                      />
                     </div>
                   )}
                 </div>

@@ -6,7 +6,7 @@ import { DesktopProductCard, MobileProductCard } from "./ProductCard"
 interface MenuSectionProps {
   category: MenuCategory
   onOpenModal: (item: MenuItem) => void
-  onQuickAdd: (item: MenuItem) => void
+  onQuickAdd: (item: MenuItem, sourceRect?: DOMRect | null) => void
 }
 
 export function MenuSection({

@@ -1,15 +1,17 @@
 "use client"
 
+import { useRef } from "react"
 import { Plus } from "lucide-react"
 import type { MenuItem } from "@/types/menu"
 import { formatPrice } from "@/data/menu"
 import { UI_TEXT } from "@/data/translations"
 import { useLanguage } from "@/context/LanguageContext"
+import { AnimatedAddToCartButton } from "./AnimatedAddToCartButton"
 
 interface ProductCardProps {
   item: MenuItem
   onOpenModal: (item: MenuItem) => void
-  onQuickAdd: (item: MenuItem) => void
+  onQuickAdd: (item: MenuItem, sourceRect?: DOMRect | null) => void
 }
 
 export function DesktopProductCard({
@@ -19,13 +21,17 @@ export function DesktopProductCard({
 }: ProductCardProps) {
   const { lang } = useLanguage()
   const t = UI_TEXT[lang]
+  const imgRef = useRef<HTMLImageElement | null>(null)
 
   const handleAddClick = (e: React.MouseEvent) => {
     e.stopPropagation()
     if (item.optionGroups && item.optionGroups.length > 0) {
       onOpenModal(item)
     } else {
-      onQuickAdd(item)
+      const rect =
+        imgRef.current?.getBoundingClientRect() ??
+        (e.currentTarget as HTMLElement).getBoundingClientRect()
+      onQuickAdd(item, rect)
     }
   }
 
@@ -36,6 +42,7 @@ export function DesktopProductCard({
     >
       <div className="relative aspect-square w-full overflow-hidden bg-[#F7F8FA]">
         <img
+          ref={imgRef}
           src={item.image}
           alt={item.name}
           loading="lazy"
@@ -71,14 +78,15 @@ export function DesktopProductCard({
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={handleAddClick}
-            className="mt-3 w-full inline-flex items-center justify-center gap-1.5 bg-[#111827] hover:bg-black text-white text-sm font-semibold rounded-xl py-2.5 transition-colors cursor-pointer"
-          >
-            <Plus className="w-4 h-4 stroke-[2.25]" />
-            <span>{t.menu.addToCart}</span>
-          </button>
+          <div className="mt-3">
+            <AnimatedAddToCartButton
+              label={t.menu.addToCart}
+              animateOnClick={!(item.optionGroups && item.optionGroups.length > 0)}
+              onTrigger={handleAddClick}
+              className="text-sm font-semibold rounded-xl py-2.5 px-3"
+              restCartLeft="20%"
+            />
+          </div>
         </div>
       </div>
     </article>
@@ -90,12 +98,17 @@ export function MobileProductCard({
   onOpenModal,
   onQuickAdd,
 }: ProductCardProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null)
+
   const handlePlusClick = (e: React.MouseEvent) => {
     e.stopPropagation()
     if (item.optionGroups && item.optionGroups.length > 0) {
       onOpenModal(item)
     } else {
-      onQuickAdd(item)
+      const rect =
+        imgRef.current?.getBoundingClientRect() ??
+        (e.currentTarget as HTMLElement).getBoundingClientRect()
+      onQuickAdd(item, rect)
     }
   }
 
@@ -106,6 +119,7 @@ export function MobileProductCard({
     >
       <div className="relative aspect-square w-full overflow-hidden bg-[#F7F8FA]">
         <img
+          ref={imgRef}
           src={item.image}
           alt={item.name}
           loading="lazy"

@@ -13,7 +13,7 @@ export function Navbar() {
   const pathname = usePathname()
   const { lang, setLang } = useLanguage()
   const { totalCount } = useCart()
-  const { openCart, scheduleStatus } = useStorefrontUI()
+  const { openCart, scheduleStatus, cartPulseKey } = useStorefrontUI()
   const t = UI_TEXT[lang]
 
   const navLinks = [
@@ -117,11 +117,19 @@ export function Navbar() {
 
           {/* Cart Button */}
           <button
+            id="navbar-cart-btn"
             type="button"
             onClick={openCart}
             className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-[#F5A623] hover:bg-[#e09410] text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer"
           >
-            <ShoppingCart className="w-4 h-4" />
+            <span
+              key={`nav-cart-${cartPulseKey}`}
+              className={`inline-flex items-center ${
+                cartPulseKey > 0 ? "animate-cart-bump" : ""
+              }`}
+            >
+              <ShoppingCart className="w-4 h-4" />
+            </span>
             <span className="hidden xs:inline sm:inline">{t.nav.cart}</span>
             {totalCount > 0 && (
               <span className="min-w-5 h-5 px-1.5 rounded-full bg-[#111827] text-white text-[11px] font-bold flex items-center justify-center">
