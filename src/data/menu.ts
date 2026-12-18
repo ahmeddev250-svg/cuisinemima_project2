@@ -14,8 +14,8 @@ export const RESTAURANT_INFO = {
   tagline: "Cuisine Marocaine Fait Maison",
   country: "Maroc",
   city: "Marrakech",
-  address: "Magazin 1, Rue Ibn Habous, Résidence Les Trois Palmiers",
-  neighborhood: "Les Trois Palmiers · Guéliz / Majorelle",
+  address: "Résidence Amir, n° 5, quartier Izdihar, 40000 Marrakech, Maroc",
+  neighborhood: "Quartier Izdihar · Marrakech",
   mapsUrl:
     "https://www.google.com/maps?q=Cuisine+Mima+Marrakech&ftid=0xdafed8fd3d67acf:0xb5bea256ace59de0",
   instagramUrl: "https://www.instagram.com/cuisinemima.ma/?hl=en",
@@ -27,58 +27,58 @@ export const RESTAURANT_INFO = {
   timezone: "Africa/Casablanca",
   coverImage: "/media/cover.webp",
   logoImage: "/media/logo.jpg",
-  coordinates: { lat: 31.6442, lng: -8.0067 },
+  coordinates: { lat: 31.6562, lng: -8.0031 },
 }
 
 export const OPENING_HOURS: OpeningHour[] = [
   {
     dayIndex: 1,
     dayName: "Lundi",
-    hours: "12:00 – 00:00",
+    hours: "12h00 - 23h30",
     openMinutes: 12 * 60,
-    closeMinutes: 24 * 60,
+    closeMinutes: 23 * 60 + 30,
   },
   {
     dayIndex: 2,
     dayName: "Mardi",
-    hours: "12:00 – 00:00",
+    hours: "12h00 - 23h30",
     openMinutes: 12 * 60,
-    closeMinutes: 24 * 60,
+    closeMinutes: 23 * 60 + 30,
   },
   {
     dayIndex: 3,
     dayName: "Mercredi",
-    hours: "12:00 – 00:00",
+    hours: "12h00 - 23h30",
     openMinutes: 12 * 60,
-    closeMinutes: 24 * 60,
+    closeMinutes: 23 * 60 + 30,
   },
   {
     dayIndex: 4,
     dayName: "Jeudi",
-    hours: "12:00 – 00:00",
+    hours: "12h00 - 23h30",
     openMinutes: 12 * 60,
-    closeMinutes: 24 * 60,
+    closeMinutes: 23 * 60 + 30,
   },
   {
     dayIndex: 5,
     dayName: "Vendredi",
-    hours: "12:00 – 00:00",
+    hours: "12h00 - 23h30",
     openMinutes: 12 * 60,
-    closeMinutes: 24 * 60,
+    closeMinutes: 23 * 60 + 30,
   },
   {
     dayIndex: 6,
     dayName: "Samedi",
-    hours: "12:00 – 00:00",
+    hours: "12h00 - 23h30",
     openMinutes: 12 * 60,
-    closeMinutes: 24 * 60,
+    closeMinutes: 23 * 60 + 30,
   },
   {
     dayIndex: 0,
     dayName: "Dimanche",
-    hours: "12:00 – 00:00",
-    openMinutes: 12 * 60,
-    closeMinutes: 24 * 60,
+    hours: "14h30 - 23h30",
+    openMinutes: 14 * 60 + 30,
+    closeMinutes: 23 * 60 + 30,
   },
 ]
 
@@ -637,7 +637,7 @@ export const ATMOSPHERE_REELS: AtmosphereReel[] = [
   {
     id: "reel-5",
     title: "Ambiance en Salle",
-    caption: "Murs ocre, rotin tressé et accueil chaleureux aux Trois Palmiers.",
+    caption: "Murs ocre, rotin tressé et accueil chaleureux au quartier Izdihar.",
     videoSrc: "/media/videos/reel-5.mp4",
     poster: "/media/interieur.webp",
     tag: "Salle",
@@ -693,7 +693,7 @@ export const ABOUT_STORY = {
     "La cuisine familiale d'une grand-mère marrakchie, dans un cadre chaleureux et lumineux.",
   lead: "Chez Cuisine Mima, chaque assiette rend hommage aux gestes patients transmis de génération en génération : épices fraîchement sélectionnées, cuissons douces en terre cuite et accueil sincère.",
   paragraphs: [
-    "Installée au cœur de la Résidence Les Trois Palmiers (Rue Ibn Habous à Marrakech), notre maison marie l'authenticité de la cuisine marocaine faite maison à un lieu contemporain clair, apaisant et ouvert sur une terrasse boisée.",
+    "Installée à la Résidence Amir (n° 5, quartier Izdihar, 40000 Marrakech), notre maison marie l'authenticité de la cuisine marocaine faite maison à un lieu contemporain clair, apaisant et ouvert sur une terrasse boisée.",
     "Du tajine poulet au citron confit mijoté dès le matin jusqu'au couscous royal du vendredi, en passant par notre formule déjeuner École Elaraki, nos salades beldi et notre pastilla Johara montée minute, nous cuisinons pour vous comme pour notre propre famille.",
   ],
   quote:
@@ -730,7 +730,7 @@ export const OUR_VALUES: RestaurantValue[] = [
     number: "04",
     title: "Fraîcheur & exigence continue",
     description:
-      "Une cuisine propre et soignée, ouverte 7j/7 de 12h00 à minuit, sur place en terrasse, à emporter ou livrée chaude chez vous.",
+      "Une cuisine propre et soignée, ouverte 7j/7 (Lun - Sam 12h00 - 23h30, Dim 14h30 - 23h30), sur place en terrasse, à emporter ou livrée chaude chez vous.",
     icon: "shield",
   },
 ]
@@ -739,8 +739,8 @@ export const GALLERY_PHOTOS: AtmospherePhoto[] = [
   {
     id: "gal-facade",
     src: "/media/cover.webp",
-    title: "Notre façade aux Trois Palmiers",
-    subtitle: "Magazin 1, Rue Ibn Habous, Marrakech",
+    title: "Notre façade au quartier Izdihar",
+    subtitle: "Résidence Amir, n° 5, quartier Izdihar, 40000 Marrakech",
   },
   {
     id: "gal-terrasse",
@@ -760,8 +760,8 @@ export const ATMOSPHERE_PHOTOS: AtmospherePhoto[] = [
   {
     id: "photo-facade",
     src: "/media/cover.webp",
-    title: "Notre façade aux Trois Palmiers",
-    subtitle: "Rue Ibn Habous, Marrakech",
+    title: "Notre façade au quartier Izdihar",
+    subtitle: "Résidence Amir, n° 5, quartier Izdihar, Marrakech",
   },
   {
     id: "photo-terrasse",

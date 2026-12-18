@@ -8,48 +8,44 @@ import React, {
   useState,
 } from "react"
 
-export type Lang = "fr" | "en"
+export type Lang = "fr" | "en" | "ar"
 
 interface LanguageContextValue {
   lang: Lang
+  isRtl: boolean
   setLang: (lang: Lang) => void
   toggleLang: () => void
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null)
-const STORAGE_KEY = "cuisinemima_lang_v1"
+
+function applyDocumentLang(next: Lang) {
+  document.documentElement.lang = next
+  document.documentElement.dir = next === "ar" ? "rtl" : "ltr"
+}
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("fr")
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY)
-      if (saved === "fr" || saved === "en") {
-        setLangState(saved)
-        document.documentElement.lang = saved
-      }
-    } catch {
-      // ignore storage errors
-    }
+    applyDocumentLang("fr")
   }, [])
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next)
-      document.documentElement.lang = next
-    } catch {
-      // ignore storage errors
-    }
+    applyDocumentLang(next)
   }, [])
 
   const toggleLang = useCallback(() => {
-    setLang(lang === "fr" ? "en" : "fr")
+    const order: Lang[] = ["fr", "en", "ar"]
+    const next = order[(order.indexOf(lang) + 1) % order.length]
+    setLang(next)
   }, [lang, setLang])
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang }}>
+    <LanguageContext.Provider
+      value={{ lang, isRtl: lang === "ar", setLang, toggleLang }}
+    >
       {children}
     </LanguageContext.Provider>
   )

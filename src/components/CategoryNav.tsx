@@ -41,7 +41,7 @@ export function CategoryNav({
   return (
     <nav
       aria-label="Catégories du menu"
-      className={`sticky top-[109px] sm:top-16 z-30 bg-[#F7F8FA]/95 backdrop-blur-sm border-b border-gray-200/60 transition-shadow ${
+      className={`sticky top-[109px] md:top-16 z-30 bg-[#F7F8FA]/95 backdrop-blur-sm border-b border-gray-200/60 transition-shadow ${
         isStuck ? "shadow-[0_2px_10px_rgba(16,24,40,0.06)]" : ""
       }`}
     >

@@ -44,8 +44,8 @@ export function AnimatedAddToCartButton({
   }
 
   return (
-    <div className="relative w-full">
-      {/* Falling Item Box — starts just above the top edge of the button */}
+    <div dir="ltr" className="relative w-full">
+      {/* Falling Item Box: starts just above the top edge of the button */}
       {animating && (
         <span
           key={`box-${runId}`}

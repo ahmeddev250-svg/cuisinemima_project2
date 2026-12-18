@@ -52,7 +52,7 @@ export const UI_TEXT = {
       storyLead:
         "Chez Cuisine Mima, chaque assiette rend hommage aux gestes patients transmis de génération en génération : épices fraîchement sélectionnées, cuissons douces en terre cuite et accueil sincère.",
       storyP1:
-        "Installée au cœur de la Résidence Les Trois Palmiers (Rue Ibn Habous à Marrakech), notre maison marie l'authenticité de la cuisine marocaine faite maison à un lieu contemporain clair, apaisant et ouvert sur une terrasse boisée.",
+        "Installée à la Résidence Amir (n° 5, quartier Izdihar, 40000 Marrakech), notre maison marie l'authenticité de la cuisine marocaine faite maison à un lieu contemporain clair, apaisant et ouvert sur une terrasse boisée.",
       storyP2:
         "Du tajine poulet au citron confit mijoté dès le matin jusqu'au couscous royal du vendredi, en passant par notre formule déjeuner École Elaraki, nos salades beldi et notre pastilla Johara montée minute, nous cuisinons pour vous comme pour notre propre famille.",
       quote:
@@ -66,7 +66,7 @@ export const UI_TEXT = {
       gallerySub:
         "Un aperçu de notre façade, de notre terrasse et de notre salle lumineuse.",
       visitTitle: "Venez nous rendre visite à Marrakech",
-      visitHours: "Tous les jours · 12h00 - 00h00",
+      visitHours: "Lun - Sam : 12h00 - 23h30 · Dim : 14h30 - 23h30",
       openMaps: "Ouvrir Google Maps",
     },
     atmosphere: {
@@ -221,7 +221,7 @@ export const UI_TEXT = {
       storyLead:
         "At Cuisine Mima, every plate honors patient culinary gestures passed down through generations: freshly selected spices, gentle clay-pot simmering, and heartfelt hospitality.",
       storyP1:
-        "Located in the heart of Résidence Les Trois Palmiers (Rue Ibn Habous, Marrakech), our kitchen blends authentic homemade Moroccan cooking with a bright, welcoming dining room and leafy wooden terrace.",
+        "Located at Résidence Amir, No. 5, Izdihar district (40000 Marrakech), our kitchen blends authentic homemade Moroccan cooking with a bright, welcoming dining room and leafy wooden terrace.",
       storyP2:
         "From slow-cooked preserved lemon chicken tagine and Friday royal couscous to our École Elaraki daily lunch formulas, Moroccan salads, and made-to-order almond Johara pastilla, we cook for you just as we cook for family.",
       quote:
@@ -235,7 +235,7 @@ export const UI_TEXT = {
       gallerySub:
         "A glimpse of our storefront, sunlit terrace, and welcoming dining room.",
       visitTitle: "Visit us in Marrakech",
-      visitHours: "Open daily · 12:00 PM - 12:00 AM",
+      visitHours: "Mon - Sat: 12:00 - 23:30 · Sun: 14:30 - 23:30",
       openMaps: "Open Google Maps",
     },
     atmosphere: {
@@ -339,6 +339,170 @@ export const UI_TEXT = {
       "Thursday",
       "Friday",
       "Saturday",
+    ],
+  },
+  ar: {
+    nav: {
+      home: "الرئيسية",
+      menu: "القائمة",
+      about: "من نحن",
+      cart: "السلة",
+      openCity: "مفتوح · مراكش",
+      closed: "مغلق",
+    },
+    status: {
+      open: "مفتوح",
+      closed: "مغلق",
+      openNow: "مفتوح الآن",
+      closedNow: "مغلق حاليا",
+    },
+    home: {
+      intro:
+        "مطبخ مغربي منزلي 100% بلمسة الجدة : طواجن مطهوة على نار هادئة في الفخار، كسكس ملكي، سلطات بلدية، بسطيلة جوهرة باللوز وعصائر طازجة.",
+      ctaMenu: "اكتشف القائمة",
+      ctaWeekly: "قائمة الأسبوع",
+      specialtiesTitle: "أطباقنا المميزة",
+      specialtiesSub: "اكتشف أشهى الأطباق المغربية المحضرة يوميا في مطبخنا.",
+      allMenuLink: "القائمة الكاملة",
+      featuredTitle: "الأطباق الأكثر طلبا",
+      featuredSub: "اختيارات زبنائنا المفضلة، جاهزة للطلب بنقرة واحدة.",
+      seeAllDishes: (count: number) => `عرض جميع الأطباق (${count})`,
+      ctaBannerTitle: "تشتهي وجبة منزلية مغربية أصيلة؟",
+      ctaBannerSub:
+        "اطلب مباشرة عبر الإنترنت للاستلام السريع أو التوصيل الساخن في جميع أنحاء مراكش.",
+      ctaOrderNow: "اطلب الآن",
+      ctaStory: "اكتشف قصتنا",
+    },
+    menu: {
+      title: "قائمة الطعام",
+      all: "الكل",
+      subtitle: (cats: number, items: number) =>
+        `كويزين ميما · ${cats} أصناف و ${items} طبقا محضرا يوميا. اضغط على أي طبق لعرض المكونات والخيارات.`,
+      priceLabel: "الثمن",
+      addToCart: "أضف إلى السلة",
+    },
+    about: {
+      eyebrow: "قصتنا · مراكش",
+      heroTitle: "عن كويزين ميما",
+      storyTitle: "مطبخ عائلي مغربي بلمسة الجدة المراكشية في أجواء دافئة ومشرقة.",
+      storyLead:
+        "في كويزين ميما، كل طبق يكرّم أسرار الطبخ المغربي المتوارثة عبر الأجيال : توابل منتقاة بعناية، طهي بطيء في الفخار، وترحيب صادق.",
+      storyP1:
+        "في إقامة أمير، رقم 5، حي الازدهار (40000 مراكش)، يجمع مطعمنا بين أصالة الطبخ المغربي المنزلي وفضاء عصري هادئ ومشرق مع شرفة خشبية محاطة بالخضرة.",
+      storyP2:
+        "من طاجين الدجاج بالحامض المصير والزيتون إلى الكسكس الملكي ليوم الجمعة، مرورا بقائمة الغداء الأسبوعية لمدرسة العراقي والسلطات البلدية وبسطيلة جوهرة، نطبخ لكم كما نطبخ لعائلتنا.",
+      quote:
+        "« المائدة المغربية الأصيلة تبدأ دائما بصبر النار الهادئة وابتسامة الترحيب. »",
+      valuesEyebrow: "التزاماتنا",
+      valuesTitle: "قيمنا",
+      valuesSub: "أربع ركائز بسيطة توجه مطبخنا واستقبالنا وكل طلب يصلكم يوميا.",
+      galleryEyebrow: "الأجواء والمكان",
+      galleryTitle: "معرض الصور",
+      gallerySub: "لمحة عن واجهتنا، شرفتنا المشمسة وقاعتنا الدافئة.",
+      visitTitle: "تفضلوا بزيارتنا في مراكش",
+      visitHours: "الاثنين - السبت : 12:00 - 23:30 · الأحد : 14:30 - 23:30",
+      openMaps: "فتح خرائط Google",
+    },
+    atmosphere: {
+      title: "أجواؤنا",
+      subtitle: "اكتشف مطبخ وشرفة وأجواء كويزين ميما الدافئة في مراكش.",
+    },
+    reviews: {
+      title: "آراء زبنائنا على Google",
+      readMore: "اقرأ المزيد",
+      readLess: "إخفاء",
+      ratingLabel: "تقييم Google",
+      basedOn: (count: number) => `بناء على ${count} تقييما · Cuisine Mima`,
+    },
+    productModal: {
+      ingredients: "المكونات",
+      chooseOne: "اختر خيارا واحدا",
+      addPrefix: "أضف",
+      forWord: "بـ",
+      close: "إغلاق",
+    },
+    cart: {
+      title: "سلة الطلبات",
+      emptyTitle: "سلتك فارغة",
+      emptySub: "أضف أطباقا من القائمة لإتمام طلبك.",
+      browseMenu: "تصفح القائمة",
+      orderLabel: "الطلب",
+      clearAll: "حذف الكل",
+      showOptions: "عرض الخيارات",
+      hideOptions: "إخفاء الخيارات",
+      total: "المجموع",
+      plusDelivery: "+ رسوم التوصيل",
+      checkout: "إتمام الطلب",
+      addedToast: (name: string) => `تمت إضافة ${name} إلى السلة`,
+      addedQtyToast: (qty: number, name: string) =>
+        `تمت إضافة ${qty}× ${name} إلى السلة`,
+    },
+    checkout: {
+      title: "تأكيد الطلب",
+      back: "رجوع",
+      yourInfo: "معلوماتك",
+      fullName: "الاسم الكامل",
+      phone: "رقم الهاتف",
+      phonePlaceholder: "06 XXXX",
+      deliveryDetails: "تفاصيل التوصيل",
+      pickup: "الاستلام من المطعم",
+      delivery: "توصيل",
+      pickupTitle: "الاستلام من المطعم · Cuisine Mima",
+      deliveryAddress: "عنوان التوصيل",
+      addressPlaceholder: "الشارع أو الحي، مراكش",
+      locateMe: "تحديد موقعي",
+      gpsSearching: "جاري تحديد موقعك...",
+      gpsDetected: "تم تحديد موقعك بنجاح ✓ سيتم إرساله عبر واتساب.",
+      gpsDenied:
+        "تم رفض إذن الموقع. يرجى تفعيل الموقع في المتصفح والمحاولة مجددا.",
+      gpsHttpsRequired:
+        "تحديد الموقع يتطلب HTTPS (يعمل تلقائيا عند النشر على Vercel).",
+      gpsUnavailable:
+        "تعذر تحديد الموقع تلقائيا. اضغط على الخريطة لوضع العلامة أو اكتب عنوانك.",
+      mapHint: "اضغط على الخريطة أو اسحب العلامة",
+      pinSelected: "تم تحديد الموقع على الخريطة ✓",
+      searchingAddress: "جاري البحث...",
+      noSearchResults: "لم يتم العثور على نتائج. ضع العلامة مباشرة على الخريطة.",
+      yourOrder: "طلبك",
+      commentLabel: "ملاحظة (اختياري)",
+      commentPlaceholder: "حساسية، تعليمات التوصيل، ملاحظات...",
+      promoTitle: "رمز تخفيض",
+      promoPlaceholder: "أدخل الرمز",
+      apply: "تطبيق",
+      promoApplied: "تم تطبيق الرمز (-10%)",
+      promoInvalid: "رمز غير صالح.",
+      paymentTitle: "طريقة الدفع",
+      cash: "نقدا عند الاستلام",
+      summaryTitle: "الملخص",
+      subtotal: "المجموع الفرعي",
+      discount: "تخفيض",
+      deliveryFee: "رسوم التوصيل",
+      free: "مجاني",
+      toCalculate: "يُحسب حسب العنوان",
+      total: "المجموع الكلي",
+      chooseAddress: "اختر عنوانا",
+      fillInfo: "أكمل معلوماتك",
+      confirmBtn: (total: string) => `تأكيد الطلب · ${total}`,
+      confirmedTitle: "تم تأكيد طلبك!",
+      refLabel: "المرجع",
+      viewMaps: "عرض الموقع على الخريطة",
+      sendWhatsapp: "إرسال تفاصيل الطلب عبر واتساب",
+      backToMenu: "العودة إلى القائمة",
+    },
+    footer: {
+      contact: "التواصل",
+      hours: "أوقات العمل",
+      rights: "جميع الحقوق محفوظة.",
+      country: "مراكش، المغرب",
+    },
+    days: [
+      "الأحد",
+      "الاثنين",
+      "الثلاثاء",
+      "الأربعاء",
+      "الخميس",
+      "الجمعة",
+      "السبت",
     ],
   },
 } as const
@@ -621,8 +785,8 @@ export const EN_VALUES: Record<string, { title: string; description: string }> =
 
 export const EN_GALLERY: Record<string, { title: string; subtitle: string }> = {
   "gal-facade": {
-    title: "Our Storefront at Les Trois Palmiers",
-    subtitle: "Shop 1, Rue Ibn Habous, Marrakech",
+    title: "Our Storefront in Izdihar",
+    subtitle: "Résidence Amir, No. 5, Izdihar, 40000 Marrakech",
   },
   "gal-terrasse": {
     title: "The Sunlit Terrace",
@@ -670,9 +834,324 @@ export const EN_REELS: Record<
   },
 }
 
+export const AR_CATEGORIES: Record<
+  string,
+  { name: string; subtitle?: string }
+> = {
+  "menu-de-la-semaine": {
+    name: "قائمة الأسبوع",
+    subtitle: "مدرسة العراقي · وجبة غداء الاثنين، الأربعاء والجمعة · 35 درهم / وجبة",
+  },
+  "tajines-plats": { name: "الطواجن والأطباق المغربية" },
+  "entrees-salades": { name: "المقبلات والسلطات" },
+  "grillades-wraps": { name: "المشويات والسندويتشات" },
+  "desserts-maison": { name: "حلويات منزلية" },
+  "boissons-cafes": {
+    name: "المشروبات والقهوة",
+    subtitle: "جميع أنواع القهوة بكبسولات Nespresso وتقدم مع قنينة ماء سيدي علي",
+  },
+}
+
+export const AR_ITEMS: Record<
+  string,
+  {
+    name: string
+    description?: string
+    badge?: string
+    ingredients?: string[]
+  }
+> = {
+  "menu-semaine-lundi": {
+    name: "الاثنين : طاجين دجاج أو بروشيط ومعكرونة",
+    description:
+      "طاجين دجاج مع بطاطس مقلية منزلية + ياغورت (أو بروشيط دجاج، معكرونة بصلصة الطماطم + ياغورت).",
+    badge: "الاثنين · 35 د.م",
+  },
+  "menu-semaine-mercredi": {
+    name: "الأربعاء : بوري كفتة أو طاجين دجاج",
+    description:
+      "بوري منزلية، كفتة وسلطة خضار + فاكهة (أو طاجين دجاج مع بطاطس منزلية + فاكهة).",
+    badge: "الأربعاء · 35 د.م",
+  },
+  "menu-semaine-vendredi": {
+    name: "الجمعة : برغر منزلي أو سندويتش دجاج",
+    description: "برغر منزلي أو سندويتش دجاج مع بطاطس مقلية منزلية + كيك منزلي.",
+    badge: "الجمعة · 35 د.م",
+  },
+  "menu-semaine-pack-3-jours": {
+    name: "باقة الأسبوع الكامل (الاثنين / الأربعاء / الجمعة)",
+    description:
+      "3 وجبات غداء متكاملة (مدرسة العراقي) مع التحلية · 35 درهم للوجبة.",
+    badge: "مدرسة العراقي",
+  },
+  "tajine-poulet-citron-confit-olives": {
+    name: "طاجين الدجاج بالحامض المصير والزيتون",
+    description:
+      "دجاج مطهو ببطء في الفخار بصلصة الزعفران والحامض المصير البلدي وزيتون مراكش.",
+    badge: "توقيع ميما",
+    ingredients: [
+      "دجاج بلدي",
+      "حامض مصير",
+      "زيتون بنفسجي",
+      "زعفران وزنجبيل",
+      "خبز الدار",
+    ],
+  },
+  "tajine-kefta-oeufs-tomate": {
+    name: "طاجين الكفتة بالبيض وصلصة الطماطم",
+    description:
+      "كرات اللحم المفروم المتبلة بالكمون والتحميرة في صلصة طماطم منزلية مع البيض والكزبرة الطازجة.",
+    badge: "الأكثر طلبا",
+    ingredients: [
+      "كفتة بقر متبلة",
+      "طماطم طازجة",
+      "بيض بلدي",
+      "كزبرة وبقدونس",
+      "كمون بلدي",
+    ],
+  },
+  "couscous-royal-7-legumes-tfaya": {
+    name: "كسكس ملكي بسبع خضار والتفاية",
+    description:
+      "سميد ناعم مطهو على البخار ثلاث مرات، مزين بسبع خضار موسمية وحمص وتفاية البصل والزبيب المعسلة.",
+    badge: "طبق الجمعة",
+    ingredients: [
+      "سميد فاخر على البخار",
+      "7 خضار موسمية",
+      "حمص",
+      "تفاية بصل معسل",
+      "زبيب وقرفة",
+    ],
+  },
+  "harira-marocaine-traditionnelle": {
+    name: "حريرة مغربية تقليدية",
+    description:
+      "حريرة أصيلة بالطماطم والعدس والحمص والكرفس والأعشاب، تقدم مع التمر والحامض وخبز الدار.",
+    badge: "محضر منزليا",
+  },
+  "assortiment-salades-marocaines": {
+    name: "تشكيلة سلطات مغربية",
+    description:
+      "خمس أطباق من السلطات المغربية : زعلوك الباذنجان، تكتوكة الفلفل المشوي، جزر مشرمل وباربا.",
+    badge: "5 نكهات",
+  },
+  "assortiment-briouates-cigares-maison": {
+    name: "تشكيلة بريوات وسيغار منزلي",
+    description: "أوراق بسطيلة مقرمشة ملفوفة يدويا ومقلية عند الطلب.",
+    badge: "مقرمش",
+  },
+  "assiette-brochettes-mixtes": {
+    name: "طبق مشويات مشكلة (كفتة ودجاج)",
+    description:
+      "أربعة أسياخ مشوية على النار (كفتة متبلة ودجاج متبل) مع بطاطس منزلية وسلطة وصلصات.",
+    badge: "مشويات",
+  },
+  "wrap-mima-poulet-frites": {
+    name: "راب ميما بالدجاج وبطاطس منزلية",
+    description:
+      "خبز محمص محشو بدجاج متبل وخضار مشوية وصلصة منزلية، يقدم مع بطاطس مقرمشة.",
+  },
+  "pastilla-amandes-fleur-oranger-johara": {
+    name: "بسطيلة جوهرة باللوز وماء الزهر",
+    description:
+      "رقائق بسطيلة مقرمشة بكريمة الحليب وماء الزهر واللوز المحمص والسكر الصقيل.",
+    badge: "توقيع ميما",
+    ingredients: [
+      "ورقة البسطيلة",
+      "كريمة ماء الزهر",
+      "لوز محمص",
+      "قرفة وسكر صقيل",
+    ],
+  },
+  "tiramisu-classique": {
+    name: "تيراميسو كلاسيكي",
+    description: "كريمة ماسكاربوني خفيفة وبسكويت مشرب بقهوة Nespresso مع الكاكاو.",
+  },
+  "tiramisu-pistache": {
+    name: "تيراميسو بالفستق",
+    description: "تيراميسو منزلي غني بكريمة الفستق المحمص ورقائق الفستق المقرمشة.",
+    badge: "مفضل الزبناء",
+  },
+  "cheesecake-parfums": {
+    name: "تشيز كيك (نكهات اليوم)",
+    description: "تشيز كيك كريمي على قاعدة بسكويت ذهبية. اختر نكهتك المفضلة.",
+  },
+  "lotus-bowl": {
+    name: "لوتس بول",
+    description: "تحلية كريمية بنكهة بسكويت لوتس الكراميل اللذيذ.",
+  },
+  "lemon-bowl": {
+    name: "ليمون بول",
+    description: "تحلية منعشة بكريمة الليمون الحامض والبسكويت المقرمش.",
+  },
+  "san-sebastian": {
+    name: "سان سيباستيان",
+    description: "تشيز كيك باسكي مخبوز بقلب كريمي وطبقة كراميل ذهبية.",
+    badge: "محضر منزليا",
+  },
+  "flan-parisien": {
+    name: "فلان باريسي",
+    description: "فلان الفانيليا الكريمي التقليدي على عجينة ذهبية.",
+  },
+  "panna-cotta": {
+    name: "بانا كوتا",
+    description: "كريمة إيطالية ناعمة بالفانيليا مع صلصة فواكه منزلية.",
+  },
+  "citronnade-menthe-fraiche": {
+    name: "عصير حامض بالنعناع الطازج",
+    description: "حامض معصور طازج مع أوراق النعناع المراكشي والثلج.",
+    badge: "طازج",
+  },
+  "jus-frais-maison": {
+    name: "عصير فواكه طازج لليوم",
+    description: "عصير فواكه موسمية طبيعي 100% بدون إضافات.",
+    badge: "طبيعي 100%",
+  },
+  "cafe-nespresso": {
+    name: "قهوة Nespresso",
+    description: "إسبريسو غني بكبسولة Nespresso، يقدم مع قنينة ماء سيدي علي.",
+  },
+  "cafe-allongee": {
+    name: "قهوة ألونجي",
+    description: "قهوة متوازنة بكبسولة Nespresso، تقدم مع قنينة ماء سيدي علي.",
+  },
+  "cafe-nos-nos": {
+    name: "قهوة نص نص",
+    description: "الكلاسيكية المغربية نصف قهوة Nespresso ونصف حليب ساخن، مع سيدي علي.",
+  },
+  "chocolat-chaud": {
+    name: "شوكولاتة ساخنة",
+    description: "شوكولاتة ساخنة غنية ولذيذة مثالية مع الحلويات المنزلية.",
+  },
+  "the-a-la-menthe": {
+    name: "شاي مغربي بالنعناع (صغير / متوسط)",
+    description: "شاي أخضر مغربي بالنعناع الطازج، براد صغير (12 د.م) أو متوسط (19 د.م).",
+    badge: "أصيل",
+  },
+}
+
+export const AR_OPTION_GROUPS: Record<string, string> = {
+  "lundi-choix": "اختيار الاثنين",
+  "mercredi-choix": "اختيار الأربعاء",
+  "vendredi-choix": "الطبق الرئيسي",
+  "semaine-programme": "برنامج الأسبوع",
+  pain: "الخبز المرافق",
+  piment: "درجة الحار",
+  "bouillon-couscous": "طريقة التقديم",
+  "sauce-grill": "اختيار الصلصة",
+  "parfum-cheesecake": "نكهة اليوم",
+  "eau-citronnade": "نوع الماء",
+  "parfum-jus": "اختيار الفاكهة",
+  "format-the": "حجم البراد",
+  "sucre-the": "السكر",
+}
+
+export const AR_SPECIALTIES: Record<
+  string,
+  { title: string; subtitle: string; tag: string }
+> = {
+  "spec-tajines": {
+    title: "طواجن وكسكس",
+    subtitle: "مطهوة ببطء في الفخار بتوابل مراكش الأصيلة",
+    tag: "مطبوخ بفخار",
+  },
+  "spec-entrees": {
+    title: "مقبلات وسلطات",
+    subtitle: "حريرة منزلية، 5 سلطات مغربية وبريوات مقرمشة",
+    tag: "طازج",
+  },
+  "spec-semaine": {
+    title: "قائمة الأسبوع",
+    subtitle: "وجبات غداء مدرسة العراقي المتكاملة بـ 35 درهم",
+    tag: "35 د.م",
+  },
+  "spec-desserts": {
+    title: "حلويات وقهوة",
+    subtitle: "بسطيلة جوهرة، سان سيباستيان، تيراميسو وقهوة Nespresso",
+    tag: "محضر منزليا",
+  },
+}
+
+export const AR_VALUES: Record<string, { title: string; description: string }> =
+  {
+    "val-marche": {
+      title: "منتجات طازجة من السوق",
+      description:
+        "خضار موسمية، أعشاب عطرية، حامض مصير وتوابل مختارة كل صباح في مراكش.",
+    },
+    "val-terre-cuite": {
+      title: "محضر منزليا 100% على نار هادئة",
+      description:
+        "طواجن فخار، حريرة تقليدية، بطاطس منزلية وحلويات تحضر يوميا في مطبخنا.",
+    },
+    "val-hospitalite": {
+      title: "كرم الضيافة وأثمنة مناسبة",
+      description:
+        "استقبال عائلي دافئ، أطباق سخية وأثمنة في المتناول للاستمتاع بأكل منزلي أصيل كل يوم.",
+    },
+    "val-exigence": {
+      title: "جودة ونظافة مستمرة",
+      description:
+        "مطبخ نظيف وخدمة طيلة أيام الأسبوع (الاثنين - السبت 12:00 - 23:30، الأحد 14:30 - 23:30)، في المطعم أو للتوصيل.",
+    },
+  }
+
+export const AR_GALLERY: Record<string, { title: string; subtitle: string }> = {
+  "gal-facade": {
+    title: "واجهتنا في حي الازدهار",
+    subtitle: "إقامة أمير، رقم 5، حي الازدهار، 40000 مراكش",
+  },
+  "gal-terrasse": {
+    title: "الشرفة المشمسة",
+    subtitle: "إضاءة فخارية دافئة وأجواء مريحة",
+  },
+  "gal-interieur": {
+    title: "القاعة الداخلية المشرقة",
+    subtitle: "ديكور دافئ وطلبات جاهزة للاستلام",
+  },
+}
+
+export const AR_REELS: Record<
+  string,
+  { title: string; caption: string; tag: string }
+> = {
+  "reel-1": {
+    title: "طهي في الفخار",
+    caption: "طواجن ساخنة مباشرة من النار الهادئة إلى مائدتكم.",
+    tag: "المطبخ",
+  },
+  "reel-2": {
+    title: "فن الكسكس والسلطات",
+    caption: "سميد فاخر وخضار طازجة وأطباق سخية.",
+    tag: "تقاليد",
+  },
+  "reel-3": {
+    title: "لحظات الشرفة المشمسة",
+    caption: "بسطيلة جوهرة وعصائر طازجة في أجواء دافئة.",
+    tag: "الشرفة",
+  },
+  "reel-4": {
+    title: "نكهات ميما",
+    caption: "وصفات مغربية عائلية تحضر كل صباح في مراكش.",
+    tag: "منزلي",
+  },
+  "reel-5": {
+    title: "أجواء القاعة",
+    caption: "ألوان دافئة وترحيب مغربي أصيل.",
+    tag: "القاعة",
+  },
+  "reel-6": {
+    title: "حول مائدة ميما",
+    caption: "مشويات وحريرة ساخنة وحلويات باللوز.",
+    tag: "المائدة",
+  },
+}
+
 export function getLocalizedItem(item: MenuItem, lang: Lang): MenuItem {
   if (lang === "fr") return item
-  const tr = EN_ITEMS[item.id]
+  const itemDict = lang === "ar" ? AR_ITEMS : EN_ITEMS
+  const groupDict = lang === "ar" ? AR_OPTION_GROUPS : EN_OPTION_GROUPS
+  const tr = itemDict[item.id]
   return {
     ...item,
     name: tr?.name ?? item.name,
@@ -681,7 +1160,7 @@ export function getLocalizedItem(item: MenuItem, lang: Lang): MenuItem {
     ingredients: tr?.ingredients ?? item.ingredients,
     optionGroups: item.optionGroups?.map((g) => ({
       ...g,
-      title: EN_OPTION_GROUPS[g.id] ?? g.title,
+      title: groupDict[g.id] ?? g.title,
     })),
   }
 }
@@ -691,7 +1170,8 @@ export function getLocalizedCategory(
   lang: Lang
 ): MenuCategory {
   if (lang === "fr") return cat
-  const tr = EN_CATEGORIES[cat.id]
+  const catDict = lang === "ar" ? AR_CATEGORIES : EN_CATEGORIES
+  const tr = catDict[cat.id]
   return {
     ...cat,
     name: tr?.name ?? cat.name,

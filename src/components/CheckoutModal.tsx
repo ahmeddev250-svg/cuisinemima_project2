@@ -494,7 +494,7 @@ export function CheckoutModal({ open, onBack, onClose }: CheckoutModalProps) {
                           {t.checkout.pickupTitle}
                         </p>
                         <p className="text-xs text-gray-500 mt-0.5">
-                          {RESTAURANT_INFO.address}, {RESTAURANT_INFO.city}
+                          {RESTAURANT_INFO.address}
                         </p>
                       </div>
                     </div>

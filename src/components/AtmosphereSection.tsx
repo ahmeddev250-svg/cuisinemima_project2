@@ -2,7 +2,7 @@
 
 import { Instagram, Wifi } from "lucide-react"
 import { ATMOSPHERE_REELS, RESTAURANT_INFO } from "@/data/menu"
-import { EN_REELS, UI_TEXT } from "@/data/translations"
+import { AR_REELS, EN_REELS, UI_TEXT } from "@/data/translations"
 import type { AtmosphereReel } from "@/types/menu"
 import { useLanguage } from "@/context/LanguageContext"
 
@@ -91,8 +91,8 @@ export function AtmosphereSection() {
 
   const reels = ATMOSPHERE_REELS.map((reel) => {
     if (lang === "fr") return reel
-    const en = EN_REELS[reel.id]
-    return en ? { ...reel, ...en } : reel
+    const loc = lang === "ar" ? AR_REELS[reel.id] : EN_REELS[reel.id]
+    return loc ? { ...reel, ...loc } : reel
   })
 
   return (
@@ -116,7 +116,7 @@ export function AtmosphereSection() {
         </a>
       </div>
 
-      <div className="relative w-full overflow-hidden py-3">
+      <div dir="ltr" className="relative w-full overflow-hidden py-3">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 z-20 bg-gradient-to-r from-[#F7F8FA] to-transparent"

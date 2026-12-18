@@ -13,7 +13,13 @@ import {
   UtensilsCrossed,
 } from "lucide-react"
 import { GALLERY_PHOTOS, OUR_VALUES, RESTAURANT_INFO } from "@/data/menu"
-import { EN_GALLERY, EN_VALUES, UI_TEXT } from "@/data/translations"
+import {
+  AR_GALLERY,
+  AR_VALUES,
+  EN_GALLERY,
+  EN_VALUES,
+  UI_TEXT,
+} from "@/data/translations"
 import type { RestaurantValue } from "@/types/menu"
 import { useLanguage } from "@/context/LanguageContext"
 import { useStorefrontUI } from "@/context/StorefrontUIContext"
@@ -158,7 +164,12 @@ export function AboutView() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {OUR_VALUES.map((val) => {
-              const en = lang === "en" ? EN_VALUES[val.id] : undefined
+              const loc =
+                lang === "ar"
+                  ? AR_VALUES[val.id]
+                  : lang === "en"
+                    ? EN_VALUES[val.id]
+                    : undefined
               return (
                 <article
                   key={val.id}
@@ -173,10 +184,10 @@ export function AboutView() {
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-gray-900 leading-snug">
-                    {en?.title ?? val.title}
+                    {loc?.title ?? val.title}
                   </h3>
                   <p className="text-sm text-gray-500 mt-2 leading-relaxed">
-                    {en?.description ?? val.description}
+                    {loc?.description ?? val.description}
                   </p>
                 </article>
               )
@@ -198,9 +209,14 @@ export function AboutView() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {GALLERY_PHOTOS.map((photo) => {
-              const en = lang === "en" ? EN_GALLERY[photo.id] : undefined
-              const title = en?.title ?? photo.title
-              const subtitle = en?.subtitle ?? photo.subtitle
+              const loc =
+                lang === "ar"
+                  ? AR_GALLERY[photo.id]
+                  : lang === "en"
+                    ? EN_GALLERY[photo.id]
+                    : undefined
+              const title = loc?.title ?? photo.title
+              const subtitle = loc?.subtitle ?? photo.subtitle
               return (
                 <figure
                   key={photo.id}

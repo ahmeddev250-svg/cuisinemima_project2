@@ -8,6 +8,7 @@ import {
   SPECIALTY_HIGHLIGHTS,
 } from "@/data/menu"
 import {
+  AR_SPECIALTIES,
   EN_SPECIALTIES,
   UI_TEXT,
   getLocalizedItem,
@@ -128,10 +129,15 @@ export function HomeView() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {SPECIALTY_HIGHLIGHTS.map((spec) => {
-              const en = lang === "en" ? EN_SPECIALTIES[spec.id] : undefined
-              const title = en?.title ?? spec.title
-              const subtitle = en?.subtitle ?? spec.subtitle
-              const tag = en?.tag ?? spec.tag
+              const loc =
+                lang === "ar"
+                  ? AR_SPECIALTIES[spec.id]
+                  : lang === "en"
+                    ? EN_SPECIALTIES[spec.id]
+                    : undefined
+              const title = loc?.title ?? spec.title
+              const subtitle = loc?.subtitle ?? spec.subtitle
+              const tag = loc?.tag ?? spec.tag
 
               return (
                 <Link

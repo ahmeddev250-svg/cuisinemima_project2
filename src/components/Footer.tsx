@@ -92,6 +92,27 @@ export function Footer({ isOpen, todayDayIndex }: FooterProps) {
               </strong>{" "}
               à Marrakech.
             </p>
+          ) : lang === "ar" ? (
+            <p className="mt-3 text-sm text-gray-300 leading-relaxed max-w-xs">
+              <strong className="font-semibold text-white">كويزين ميما</strong>{" "}
+              مطعم مغربي متخصص في{" "}
+              <strong className="font-semibold text-white">
+                الطواجن المطهوة في الفخار
+              </strong>
+              ،{" "}
+              <strong className="font-semibold text-white">
+                الكسكس الملكي
+              </strong>
+              ،{" "}
+              <strong className="font-semibold text-white">
+                السلطات البلدية
+              </strong>{" "}
+              و{" "}
+              <strong className="font-semibold text-white">
+                الحلويات المنزلية
+              </strong>{" "}
+              في مراكش.
+            </p>
           ) : (
             <p className="mt-3 text-sm text-gray-300 leading-relaxed max-w-xs">
               <strong className="font-semibold text-white">Cuisine Mima</strong>{" "}

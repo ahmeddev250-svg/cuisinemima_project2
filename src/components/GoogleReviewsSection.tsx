@@ -178,7 +178,7 @@ export function GoogleReviewsSection() {
           {t.reviews.title}
         </h2>
 
-        <div className="relative">
+        <div dir="ltr" className="relative">
           <button
             type="button"
             aria-label="Previous review"
